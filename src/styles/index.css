@@ -359,3 +359,18 @@ a.contact-item:hover { border-left-color: var(--wine); transform: translateX(4px
 [data-theme="dark"] .t-facts { border-top-color: #8a9bb0; }
 [data-theme="dark"] .t-facts > div { background: #191d23; }
 [data-theme="dark"] .t-career li:first-child { border-top-color: #8a9bb0; }
+
+/* ===== LARGER READING TEXT (Tom prefers bigger print) ===== */
+body { font-size: 19px; line-height: 1.75; }
+.prose p, .t-prose p, .card p, .sec-intro { font-size: 1.15rem; }
+.nav ul a { font-size: 1.1rem; }
+.stat span, .t-stats dd, .org, .inst, .aff b, .profile-card dl > div, .thesis figcaption { font-size: 1.12rem; }
+.aff span, .ci-sub, .foot { font-size: 1.08rem; }
+.prog li, .cert-list li, .train-list li { font-size: 1.12rem; }
+.pub-src { font-size: 1.1rem !important; }
+.note { font-size: 1.08rem !important; }
+.hero-eyebrow, .sec-label, .when, .tag, .thesis-label, .ci-type, .t-facts dt { font-size: 1rem; }
+.type, .tags li { font-size: .95rem; }
+.credit, .form-note { font-size: 1rem !important; }
+.t-facts dd { font-size: 1.12rem; }
+@media (max-width: 480px) { body { font-size: 18px; } }
