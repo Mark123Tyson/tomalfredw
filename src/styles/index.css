@@ -315,7 +315,7 @@ a.contact-item:hover { border-left-color: var(--wine); transform: translateX(4px
 /* about: one reading column, then a fact strip */
 .t-prose { max-width: 780px; margin-inline: auto; }
 .t-prose p { color: #333a42; margin-bottom: 1.1em; font-size: 1.05rem; line-height: 1.8; }
-.t-facts { margin: 36px auto 0; max-width: 1060px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0 0 12px 12px; overflow: hidden; }
+.t-facts { margin: 36px auto 0; max-width: 1060px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0 0 12px 12px; overflow: hidden; }
 .t-facts > div { padding: 16px 18px; background: var(--paper); }
 .t-facts dt { color: var(--wine); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .t-facts dd { color: var(--ink); font-weight: 500; margin-top: 2px; overflow-wrap: anywhere; }
@@ -339,7 +339,6 @@ a.contact-item:hover { border-left-color: var(--wine); transform: translateX(4px
 
 @media (max-width: 960px) {
   .t-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .t-facts > div:last-child { grid-column: 1 / -1; }
   .contact-list { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {

@@ -23,7 +23,7 @@ const ABOUT = [
 
 const PROFILE = [
   ["Nationality", "Ugandan"], ["Based in", "Kampala, Uganda"], ["Institution", "Uganda Management Institute"],
-  ["Role", "Lecturer, Public Policy"], ["Languages", "English, Luganda"],
+  ["Role", "Lecturer, Public Policy"], ["Email", "tomwanyakala@gmail.com"], ["Languages", "English, Luganda"],
 ];
 
 const TAGS = ["Public Administration", "Service Delivery", "Uganda", "Governance"];
