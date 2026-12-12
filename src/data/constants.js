@@ -154,7 +154,6 @@ export const community = [
 
 // ── CONTACT ──
 export const contacts = [
-  { icon: "📱", type: "Phone",       val: "+256 742 745 930",                        sub: "+256 705 451 920 / +256 776 451 920", bg: C.redDeep   },
   { icon: "✉️", type: "Email",       val: "tomwanyakala@gmail.com",                  sub: null,                                  bg: C.blue      },
   { icon: "🏫", type: "Institution", val: "Uganda Management Institute",              sub: "P.O. Box 20131, Kampala, Uganda",     bg: C.greenDeep },
   { icon: "💼", type: "Consultancy", val: "Jet Governance & Leadership Consulting Ltd", sub: "Kampala, Uganda",                  bg: C.redDeep   },

@@ -23,7 +23,7 @@ const ABOUT = [
 
 const PROFILE = [
   ["Nationality", "Ugandan"], ["Based in", "Kampala, Uganda"], ["Institution", "Uganda Management Institute"],
-  ["Role", "Lecturer, Public Policy"], ["Phone", "0742 745 930 / 0705 451 920"], ["Email", "tomwanyakala@gmail.com"], ["Languages", "English, Luganda"],
+  ["Role", "Lecturer, Public Policy"], ["Languages", "English, Luganda"],
 ];
 
 const TAGS = ["Public Administration", "Service Delivery", "Uganda", "Governance"];
@@ -87,29 +87,23 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="home" className="hero">
-      <div className="wrap hero-grid">
-        <div className="hero-text">
-          <p className="hero-eyebrow">Public policy · Governance · Leadership</p>
-          <h1>Dr Tom Alfred <em>Wanyakala</em></h1>
-          <p className="hero-role">Lecturer in Public Policy, Uganda Management Institute</p>
-          <p className="hero-lead">
-            Four decades in public administration, telecommunications reform, corporate governance and university teaching.
-            PhD in Public Policy, University of Birmingham (2011).
-          </p>
-          <div className="cta">
-            <a className="btn" href="#contact">Get in touch</a>
-            <a className="btn ghost" href="#career">View career</a>
-          </div>
+    <section id="home" className="hero t-hero">
+      <div className="wrap t-hero-inner">
+        <div className="t-portrait"><img src="/profile.jpeg" alt="Dr Tom Alfred Wanyakala" /></div>
+        <p className="hero-eyebrow">Public policy · Governance · Leadership</p>
+        <h1>Dr Tom Alfred <em>Wanyakala</em></h1>
+        <p className="hero-role">Lecturer in Public Policy, Uganda Management Institute</p>
+        <p className="hero-lead">
+          Four decades in public administration, telecommunications reform, corporate governance and university teaching.
+          PhD in Public Policy, University of Birmingham (2011).
+        </p>
+        <div className="cta">
+          <a className="btn" href="#contact">Get in touch</a>
+          <a className="btn ghost" href="#career">View career</a>
         </div>
-        <div className="hero-photo">
-          <img src="/profile.jpeg" alt="Dr Tom Alfred Wanyakala" />
-        </div>
-      </div>
-      <div className="wrap stats">
-        {stats.map((s) => (
-          <div key={s.num} className="stat"><strong>{s.num}</strong><span>{s.label}</span></div>
-        ))}
+        <dl className="t-stats">
+          {stats.map((s) => (<div key={s.num}><dt>{s.num}</dt><dd>{s.label}</dd></div>))}
+        </dl>
       </div>
     </section>
   );
@@ -120,24 +114,19 @@ function About() {
     <section id="about" className="band white">
       <div className="wrap">
         <Head n={1} label="About" title="Governing with purpose, teaching with conviction" />
-        <div className="about-grid">
-          <div className="prose">
-            {ABOUT.map((p, i) => (
-              <div key={i}>
-                {i === 1 && (
-                  <blockquote>"Advancing good governance through consultancy and oversight — from central government to the community level."</blockquote>
-                )}
-                <p>{p}</p>
-              </div>
-            ))}
-          </div>
-          <aside className="side">
-            <div className="card profile-card">
-              <h3>Personal profile</h3>
-              <dl>{PROFILE.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}</dl>
+        <div className="t-prose">
+          {ABOUT.map((p, i) => (
+            <div key={i}>
+              {i === 1 && (
+                <blockquote>"Advancing good governance through consultancy and oversight — from central government to the community level."</blockquote>
+              )}
+              <p>{p}</p>
             </div>
-          </aside>
+          ))}
         </div>
+        <dl className="t-facts">
+          {PROFILE.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
       </div>
     </section>
   );
@@ -149,15 +138,14 @@ function Expertise() {
       <div className="wrap">
         <Head n={2} label="Expertise" title="Where knowledge meets practice"
           intro="Four decades of hands-on experience distilled into six core domains, each grounded in both academic theory and real-world application." />
-        <div className="grid three">
+        <ol className="t-exp">
           {expertise.map((e, i) => (
-            <article key={e.title} className="card exp">
-              <span className="num">{pad(i + 1)}</span>
-              <h3>{e.title}</h3>
-              <p>{e.desc}</p>
-            </article>
+            <li key={e.title}>
+              <span className="t-num">{pad(i + 1)}</span>
+              <div><h3>{e.title}</h3><p>{e.desc}</p></div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -169,13 +157,15 @@ function Career() {
       <div className="wrap">
         <Head n={3} label="Career" title="A life in service"
           intro="Nearly four decades spanning district administration, national telecoms reform, corporate governance and academia." />
-        <ol className="timeline">
+        <ol className="t-career">
           {timeline.map((t) => (
             <li key={t.role + t.period}>
-              <p className="when">{t.period}</p>
-              <h3>{t.role}</h3>
-              <p className="org">{t.org}</p>
-              <p className="desc">{t.desc}</p>
+              <p className="t-when">{t.period}</p>
+              <div>
+                <h3>{t.role}</h3>
+                <p className="org">{t.org}</p>
+                <p className="desc">{t.desc}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -265,7 +255,6 @@ function Community() {
 
 function linkFor(c) {
   if (c.type === "Email") return `mailto:${c.val}`;
-  if (c.type === "Phone") return `tel:${c.val.replace(/\s/g, "")}`;
   return undefined;
 }
 
