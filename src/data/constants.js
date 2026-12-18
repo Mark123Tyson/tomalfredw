@@ -130,18 +130,18 @@ export const education = [
 
 // ── COUNTRIES ──
 export const countries = [
-  { flag: "🇺🇬", name: "Uganda"                      },
-  { flag: "🇬🇧", name: "United Kingdom"              },
-  { flag: "🇨🇦", name: "Canada (Montreal, Toronto)"  },
-  { flag: "🇺🇸", name: "United States (Washington DC)" },
-  { flag: "🇨🇭", name: "Switzerland (ITU Geneva)"    },
-  { flag: "🇵🇹", name: "Portugal (Lisbon)"           },
-  { flag: "🇲🇹", name: "Malta"                       },
-  { flag: "🇦🇷", name: "Argentina"                   },
-  { flag: "🇿🇲", name: "Zambia (Lusaka)"             },
-  { flag: "🇹🇿", name: "Tanzania (Arusha)"           },
-  { flag: "🇪🇬", name: "Egypt (Cairo)"               },
-  { flag: "🇩🇪", name: "Germany (Berlin)"            },
+  { flag: "🇺🇬", name: "Uganda", region: "Africa" },
+  { flag: "🇬🇧", name: "United Kingdom", region: "Europe" },
+  { flag: "🇨🇦", name: "Canada (Montreal, Toronto)", region: "North America" },
+  { flag: "🇺🇸", name: "United States (Washington DC)", region: "North America" },
+  { flag: "🇨🇭", name: "Switzerland (ITU Geneva)", region: "Europe" },
+  { flag: "🇵🇹", name: "Portugal (Lisbon)", region: "Europe" },
+  { flag: "🇲🇹", name: "Malta", region: "Europe" },
+  { flag: "🇦🇷", name: "Argentina", region: "South America" },
+  { flag: "🇿🇲", name: "Zambia (Lusaka)", region: "Africa" },
+  { flag: "🇹🇿", name: "Tanzania (Arusha)", region: "Africa" },
+  { flag: "🇪🇬", name: "Egypt (Cairo)", region: "Africa" },
+  { flag: "🇩🇪", name: "Germany (Berlin)", region: "Europe" },
 ];
 
 // ── COMMUNITY ──

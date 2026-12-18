@@ -28,6 +28,8 @@ const PROFILE = [
 
 const TAGS = ["Public Administration", "Service Delivery", "Uganda", "Governance"];
 
+const REGIONS = ["Africa", "Europe", "North America", "South America"];
+
 const pad = (n) => String(n).padStart(2, "0");
 
 function Head({ n, label, title, intro }) {
@@ -62,6 +64,15 @@ function ThemeToggle() {
 function Nav() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const ids = NAV.map(([, id]) => id);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 20);
     on(); window.addEventListener("scroll", on, { passive: true });
@@ -73,7 +84,7 @@ function Nav() {
       <div className="nav-actions">
         <ul className={open ? "open" : ""}>
           {NAV.map(([l, id]) => (
-            <li key={id}><a href={`#${id}`} onClick={() => setOpen(false)}>{l}</a></li>
+            <li key={id}><a href={`#${id}`} className={active === id ? "active" : undefined} aria-current={active === id ? "true" : undefined} onClick={() => setOpen(false)}>{l}</a></li>
           ))}
         </ul>
         <ThemeToggle />
@@ -87,23 +98,34 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="home" className="hero t-hero">
-      <div className="wrap t-hero-inner">
-        <div className="t-portrait"><img src="/profile.jpeg" alt="Dr Tom Alfred Wanyakala" /></div>
-        <p className="hero-eyebrow">Public policy · Governance · Leadership</p>
-        <h1>Dr Tom Alfred <em>Wanyakala</em></h1>
-        <p className="hero-role">Lecturer in Public Policy, Uganda Management Institute</p>
-        <p className="hero-lead">
-          Four decades in public administration, telecommunications reform, corporate governance and university teaching.
-          PhD in Public Policy, University of Birmingham (2011).
-        </p>
-        <div className="cta">
-          <a className="btn" href="#contact">Get in touch</a>
-          <a className="btn ghost" href="#career">View career</a>
+    <section id="home" className="hero">
+      <svg className="ripples" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        {[120, 220, 330, 450, 580, 720, 870].map((r, i) => (
+          <ellipse key={r} cx="1080" cy="430" rx={r} ry={r * 0.26} fill="none" stroke="currentColor" opacity={0.22 - i * 0.025} />
+        ))}
+      </svg>
+      <div className="wrap hero-grid">
+        <div className="hero-text">
+          <p className="hero-eyebrow">Public policy · Governance · Leadership</p>
+          <h1>Dr Tom Alfred <em>Wanyakala</em></h1>
+          <p className="hero-role">Lecturer in Public Policy, Uganda Management Institute</p>
+          <p className="hero-lead">
+            Four decades in public administration, telecommunications reform, corporate governance and university teaching.
+            PhD in Public Policy, University of Birmingham (2011).
+          </p>
+          <div className="cta">
+            <a className="btn" href="#contact">Get in touch</a>
+            <a className="btn ghost" href="#career">View career</a>
+          </div>
         </div>
-        <dl className="t-stats">
-          {stats.map((s) => (<div key={s.num}><dt>{s.num}</dt><dd>{s.label}</dd></div>))}
-        </dl>
+        <div className="hero-photo">
+          <img src="/profile.jpeg" alt="Dr Tom Alfred Wanyakala" />
+        </div>
+      </div>
+      <div className="wrap stats">
+        {stats.map((s) => (
+          <div key={s.num} className="stat" data-reveal><strong>{s.num}</strong><span>{s.label}</span></div>
+        ))}
       </div>
     </section>
   );
@@ -205,10 +227,24 @@ function GlobalReach() {
     <section id="reach" className="band white">
       <div className="wrap">
         <Head n={5} label="International exposure" title="A globally informed perspective"
-          intro="International conferences and training spanning five continents, bringing global best practice back to Uganda's governance landscape." />
-        <ul className="countries">
-          {countries.map((c) => <li key={c.name}>{c.name}</li>)}
-        </ul>
+          intro="International conferences and training across Africa, Europe and the Americas, bringing global best practice back to Uganda's governance landscape." />
+        <p className="reach-sum" data-reveal><b>{countries.length}</b> countries <span aria-hidden="true">·</span> <b>{REGIONS.length}</b> continents</p>
+        <div className="reach-groups">
+          {REGIONS.map((r) => {
+            const list = countries.filter((c) => c.region === r);
+            return (
+              <section key={r} className="reach-group" data-reveal>
+                <h3>{r} <span>{list.length}</span></h3>
+                <ul>
+                  {list.map((c) => {
+                    const [name, place] = c.name.split(" (");
+                    return <li key={c.name}><b>{name}</b>{place && <span>{place.replace(")", "")}</span>}</li>;
+                  })}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -282,6 +318,37 @@ function Contact() {
   );
 }
 
+function ToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > 700);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return (
+    <a href="#home" className={`to-top${show ? " show" : ""}`} aria-label="Back to top" tabIndex={show ? 0 : -1}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </a>
+  );
+}
+
+function useReveal() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const els = document.querySelectorAll(".sec-head, [data-reveal], .card, .t-exp li, .t-career li, .t-facts, .t-prose > div, .contact-item, .pub-more");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) return;
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+}
+
 function Footer() {
   return (
     <footer className="foot">
@@ -294,6 +361,7 @@ function Footer() {
 }
 
 export default function App() {
+  useReveal();
   return (
     <>
       <Nav />
@@ -309,6 +377,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ToTop />
     </>
   );
 }
